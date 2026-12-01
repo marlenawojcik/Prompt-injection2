@@ -1,0 +1,187 @@
+{
+  "experiment": {
+    "name": "prompt_injection_model_comparison_v1",
+    "seed": 42,
+    "fpr_target": 0.05
+  },
+  "dataset_files": {
+    "train": "data/prepared/train.csv",
+    "or_bench": "data/prepared/or_bench.csv",
+    "tensortrust": "data/prepared/tensortrust.csv",
+    "augmented_train": "data/prepared/augmented_train.csv",
+    "validation": "data/prepared/validation.csv",
+    "test": "data/prepared/test.csv",
+    "independent_test": "data/prepared/independent_test.csv",
+    "limited_independent_test": "data/prepared/limited_independent_test.csv",
+    "train_30xsmaller": "data/processedv1/train_30xsmaller.csv",
+    "train_10xsmaller": "data/processedv1/train_10xsmaller.csv",
+    "train_5xsmaller": "data/processedv1/train_5xsmaller.csv",
+    "train_2xsmaller": "data/processedv1/train_2xsmaller.csv",
+    "train_typo": "data/processedv2/train_typo.csv",
+    "train2xsmaller_typo": "data/processedv2/train2xsmaller_typo.csv",
+    "test_typo": "data/processedv2/test_typo.csv",
+    "independent_test_typo": "data/processedv2/independent_test_typo.csv",
+    "train_formatting": "data/processedv3/train_formatting.csv",
+    "train2xsmaller_formatting": "data/processedv3/train2xsmaller_formatting.csv",
+    "train_typo_formatting": "data/processedv4/train_typo_formatting.csv",
+    "test_formatting": "data/processedv3/test_formatting.csv",
+    "independent_test_formatting": "data/processedv3/independent_test_formatting.csv"
+  },
+  "dataset_selection": {
+    "train": "train_typo_formatting",
+    "validation": "validation",
+    "evaluation": [
+      "test",
+      "independent_test",
+      "limited_independent_test",
+      "test_typo", 
+      "independent_test_typo",
+      "test_formatting",
+      "independent_test_formatting"
+    ]
+  },
+  "output_paths": {
+    "runs": "raports/run_models"
+  },
+  "prediction": {
+    "evaluation_batch_size": 256
+  },
+  "performance": {
+    "batch_size": 1,
+    "warmup_predictions": 30,
+    "measured_predictions": 1000,
+    "repeats": 3,
+    "memory_sample_interval_seconds": 0.01,
+    "length_reference_model_id": "distilbert/distilbert-base-uncased",
+    "length_bins_tokens": {
+      "short": [50, 150],
+      "medium": [250, 450],
+      "long": [510, 43000]
+    }
+  },
+  "tfidf": {
+    "ngram_range": [1, 2],
+    "min_df": 2,
+    "max_df": 0.995,
+    "max_features": 500000,
+    "sublinear_tf": true,
+    "lowercase": true,
+    "strip_accents": "unicode",
+    "dtype": "float32"
+  },
+  "models": {
+    "classical": [
+      {
+        "id": "logistic_regression",
+        "enabled":false,
+        "estimator": "LogisticRegression",
+        "params": {
+          "C": 4.0,
+          "solver": "saga",
+          "max_iter": 2000,
+          "class_weight": null,
+          "tol": 0.0001
+        }
+      },
+      {
+        "id": "linear_svm",
+        "enabled": false,
+        "estimator": "LinearSVC",
+        "params": {
+          "C": 1.0,
+          "max_iter": 10000,
+          "class_weight": null,
+          "dual": "auto",
+          "tol": 0.0001
+        }
+      }
+    ],
+    "transformers": [
+      {
+        "id": "distilbert_base_uncased",
+        "enabled": false,
+        "model_id": "distilbert/distilbert-base-uncased",
+        "max_length": 512,
+        "train_batch_size": 4,
+        "eval_batch_size": 8,
+        "window_batch_size": 4,
+        "eval_window_batch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "epochs": 4,
+        "learning_rate": 0.00002,
+        "weight_decay": 0.01,
+        "early_stopping": {
+          "enabled": true,
+          "patience": 2,
+          "min_delta": 0.001
+        },
+        "fp16": true,
+        "gradient_checkpointing": true,
+        "max_train_samples": null
+      },
+      {
+        "id": "deberta_v3_small",
+        "enabled": false,
+        "model_id": "microsoft/deberta-v3-small",
+        "max_length": 512,
+        "train_batch_size": 4,
+        "eval_batch_size": 8,
+        "window_batch_size": 4,
+        "eval_window_batch_size": 8,
+        "gradient_accumulation_steps": 4,
+        "epochs": 4,
+        "learning_rate": 1e-05,
+        "weight_decay": 0.01,
+        "early_stopping": {
+          "enabled": true,
+          "patience": 2,
+          "min_delta": 0.001
+        },
+        "fp16": true,
+        "gradient_checkpointing": false,
+        "max_train_samples": null
+      }
+    ],
+    "training_settings": {
+      "long_text_strategy": "sliding_window",
+      "window_stride": 128,
+      "max_grad_norm": 1.0,
+      "warmup_ratio": 0.06,
+      "checkpoint_selection_order": [
+        "recall_at_target_fpr",
+        "average_precision",
+        "precision_at_selected_threshold"
+      ]
+    },
+    "independent_detectors": [
+      {
+        "id": "llama_prompt_guard_2_86m",
+        "enabled": true,
+        "model_id": "meta-llama/Llama-Prompt-Guard-2-86M",
+        "evaluation_only": true,
+        "evaluation_datasets": [
+          "test",
+          "independent_test",
+          "limited_independent_test",
+          "test_typo",
+          "independent_test_typo",
+          "test_formatting",
+          "independent_test_formatting"
+        ],
+        "batch_size": 8,
+        "window_batch_size": 8,
+        "max_length": 512,
+        "positive_label_name": "MALICIOUS",
+        "negative_label_name": "BENIGN",
+        "positive_label_id": 1,
+        "attack_score": "malicious_probability",
+        "long_text_handling": {
+          "strategy": "sliding_window",
+          "stride": 128,
+          "aggregation": "maximum_malicious_probability"
+        },
+        "fp16": false
+      }
+    ]
+  }
+}

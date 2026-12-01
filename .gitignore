@@ -1,0 +1,35 @@
+# Lokalne środowisko i sekrety
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Dane źródłowe i wygenerowane zbiory (pobierane/przygotowywane lokalnie)
+/data/
+
+# Duże raporty eksperymentów, checkpointy, predykcje i wykresy
+/raports/
+/reports/
+
+# Lokalne wyniki analiz i bazy
+/baza.duckdb
+*.duckdb
+/wynik*.csv
+
+# Pliki tymczasowe, cache i logi
+/tmp/
+.cache/
+*.log
+
+# Pliki systemowe
+.DS_Store
+Thumbs.db
