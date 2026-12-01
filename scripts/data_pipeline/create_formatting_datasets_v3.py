@@ -1,5 +1,4 @@
-"""Create text-formatting variants in data/processedv3."""
-
+#tworzy warianty zmieniające format tekstu, np. wielkość liter, białe znaki, interpunkcję i formatowanie Markdown.
 from __future__ import annotations
 
 import json

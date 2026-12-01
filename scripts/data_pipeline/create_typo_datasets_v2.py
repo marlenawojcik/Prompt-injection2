@@ -1,5 +1,4 @@
-"""Create deterministic typo-augmented datasets in data/processedv2."""
-
+#tworzy warianty tekstów z literówkami, np. przez zamianę, usunięcie, powtórzenie lub przestawienie znaków. Wykorzystuje je do trenowania albo sprawdzania odporności modeli na literówki.
 from __future__ import annotations
 
 import json

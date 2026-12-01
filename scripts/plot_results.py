@@ -1,5 +1,4 @@
-"""Create metric, confusion-matrix, precision-recall, and cost plots for a run."""
-
+#generates metric plots, confusion matrices, precision–recall curves, and prediction cost plots for a run.
 from __future__ import annotations
 
 import argparse

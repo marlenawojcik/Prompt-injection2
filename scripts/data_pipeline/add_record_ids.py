@@ -1,5 +1,4 @@
-"""Assign stable, dataset-prefixed IDs to the prepared datasets."""
-
+#It assigns stable identifiers to records, with a prefix indicating the dataset. This facilitates tracking records across files and analyzing predictions.
 import json
 from pathlib import Path
 

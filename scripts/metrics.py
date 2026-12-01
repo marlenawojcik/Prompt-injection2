@@ -1,5 +1,4 @@
-"""Threshold selection and binary classification metrics."""
-
+#contains common functions for selecting a threshold at a given FPR and calculating classification metrics.
 from __future__ import annotations
 
 import numpy as np

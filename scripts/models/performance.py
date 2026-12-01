@@ -1,5 +1,4 @@
-"""Shared single-text performance sampling and measurement helpers."""
-
+#prepares samples and measures prediction performance, including for texts of varying lengths.
 from __future__ import annotations
 
 import threading

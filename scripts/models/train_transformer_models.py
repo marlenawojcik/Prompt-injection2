@@ -1,5 +1,4 @@
-"""Fine-tune configured transformers and score the frozen Prompt Guard detector."""
-
+#obsługuje trenowanie modeli transformerowych oraz ocenę gotowego detektora Prompt Guard.
 from __future__ import annotations
 
 import gc

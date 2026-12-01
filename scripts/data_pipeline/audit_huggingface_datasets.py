@@ -1,5 +1,4 @@
-"""Download the selected Hugging Face datasets and write a raw-data audit."""
-
+#downloads the specified datasets from Hugging Face to data/raw/ and creates an audit of the files, including the number of records, columns, labels, and checksums.
 from __future__ import annotations
 
 import hashlib

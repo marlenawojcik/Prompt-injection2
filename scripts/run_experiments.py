@@ -1,5 +1,4 @@
-"""Run enabled models, calibrate thresholds, save evaluation results, and plot them."""
-
+#The main experiment coordinator. It loads the configuration and datasets, runs the selected models, determines the classification threshold using the validation set, and subsequently saves metrics, predictions, plots, and model artifacts.
 from __future__ import annotations
 
 import argparse

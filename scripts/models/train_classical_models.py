@@ -1,5 +1,4 @@
-"""Train TF-IDF based classifiers and return their raw scores."""
-
+#implements classic TF-IDF-based models, including logistic regression and Linear SVM.
 from __future__ import annotations
 
 from pathlib import Path

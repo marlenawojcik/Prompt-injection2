@@ -1,5 +1,4 @@
-"""Create smaller, balanced training-set variants from data/prepared/train.csv."""
-
+#creates smaller, balanced variants of the training set: 1/2, 1/5, 1/10, and 1/30 of the data.
 from pathlib import Path
 
 import pandas as pd

@@ -1,5 +1,4 @@
-"""Create an independent-test variant without ProtectAI's Spikee subset."""
-
+#creates a limited variant of an independent test set by excluding the spikee subset
 from pathlib import Path
 
 import pandas as pd

@@ -1,5 +1,4 @@
-"""Create a two-times-larger train set with typo and formatting variants."""
-
+#tworzy większy zbiór treningowy, łącząc w nim warianty z literówkami i zmianami formatowania.
 from __future__ import annotations
 
 import json
