@@ -9,9 +9,9 @@ Git. Zostaną udostępnione osobno, jeśli będą potrzebne.
 
 - Python 3.10 lub nowszy
 - Połączenie z internetem podczas pobierania zbiorów i modeli
-- Działające środowisko CUDA dla `scripts/run_experiments.py`. Zależności w
-  `requirements.txt` wskazują PyTorch dla CUDA 12.6; skrypt odczytuje urządzenie
-  CUDA przy starcie.
+- Karta CUDA jest zalecana do trenowania transformerów; bez niej skrypt
+  korzysta z CPU, co może znacznie wydłużyć eksperyment. `requirements.txt`
+  wskazuje pakiet PyTorch z obsługą CUDA 12.6.
 
 Utwórz środowisko i zainstaluj zależności (PowerShell, katalog główny projektu):
 
@@ -24,13 +24,15 @@ python -m pip install -r requirements.txt
 
 ## Przygotowanie danych
 
-Pierwsze trzy polecenia pobierają i przygotowują dane. Kolejne generują
-warianty treningowe używane w eksperymentach:
+Pierwsze trzy polecenia pobierają i przygotowują dane oraz nadają rekordom
+identyfikatory. Czwarte tworzy ograniczony niezależny zbiór testowy. Pozostałe
+polecenia generują warianty treningowe używane w eksperymentach:
 
 ```powershell
 python scripts/data_pipeline/audit_huggingface_datasets.py
 python scripts/data_pipeline/prepare_datasets.py
 python scripts/data_pipeline/add_record_ids.py
+python scripts/data_pipeline/create_limited_independent_test.py
 python scripts/data_pipeline/create_training_sets_v1.py
 python scripts/data_pipeline/create_typo_datasets_v2.py
 python scripts/data_pipeline/create_formatting_datasets_v3.py
@@ -41,6 +43,8 @@ Pliki trafiają do `data/`, a raporty przygotowania do `raports/data/`.
 Oba katalogi są lokalne i ignorowane przez Git ze względu na rozmiar danych i
 artefaktów. Źródła zbiorów są wskazane w skryptach pipeline'u; przed dalszym
 udostępnianiem danych należy sprawdzić warunki licencji poszczególnych źródeł.
+Zestawienie źródeł i rewizji użytych w obecnym audycie znajduje się w
+[`DATA_SOURCES.md`](DATA_SOURCES.md).
 
 ## Konfiguracja i eksperymenty
 
@@ -59,6 +63,24 @@ Każde uruchomienie tworzy osobny katalog w `raports/run_models/` z kopią
 konfiguracji, informacjami o środowisku, metrykami, predykcjami, wykresami i
 artefaktami modeli. Ten katalog jest wyłączony z Git. Zbiorcze omówienie
 najważniejszych wyników będzie przekazywane w osobnym pliku.
+
+Analizę błędów uruchom osobno dla wybranego przebiegu. Zastąp nazwę przykładową
+rzeczywistym katalogiem znajdującym się w `raports/run_models/`:
+
+```powershell
+python scripts/analyze_errors.py raports/run_models/NAZWA_KATALOGU_PRZEBIEGU
+```
+
+Skrypt zapisuje tabele błędów i `analysis_summary.json` w podkatalogu `analysis`
+tego przebiegu.
+
+## Testy jednostkowe
+
+Testy uruchom z katalogu głównego projektu:
+
+```powershell
+python -m unittest discover -s tests -v
+```
 
 ## Układ repozytorium
 

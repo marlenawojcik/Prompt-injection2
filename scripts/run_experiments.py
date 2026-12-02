@@ -16,12 +16,6 @@ import numpy as np
 import pandas as pd
 import torch
 
-import torch
-print(torch.__version__)
-print(torch.version.cuda)
-print(torch.cuda.get_device_name(0))
-print(torch.cuda.get_device_capability(0))
-
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -193,6 +187,13 @@ def run(config_path: Path) -> Path:
     np.random.seed(seed)
     set_random_seed(seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"PyTorch: {torch.__version__}")
+    print(f"PyTorch CUDA build: {torch.version.cuda}")
+    if device.type == "cuda":
+        print(f"GPU: {torch.cuda.get_device_name(device)}")
+        print(f"GPU capability: {torch.cuda.get_device_capability(device)}")
+    else:
+        print("CUDA is unavailable; using CPU.")
 
     selection = config["dataset_selection"]
     train_name = selection["train"]
